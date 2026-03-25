@@ -1,4 +1,5 @@
 import java.util.ArrayList;
+import java.util.HashSet;
 
 class Coach {
 
@@ -16,12 +17,15 @@ class Coach {
 public class TrainConsistManagementApp {
 
     static ArrayList<Coach> trainConsist = new ArrayList<>();
+    static HashSet<String> uniqueCoachIds = new HashSet<>();
 
     public static void main(String[] args) {
 
         initializeTrain();
 
-        addPassengerBogies();   // UC2
+        addPassengerBogies();
+
+        trackUniqueBogies();   // UC3
 
         displayConsistSummary();
     }
@@ -29,8 +33,8 @@ public class TrainConsistManagementApp {
     // UC1 — Initialize Train
     static void initializeTrain() {
 
-        trainConsist.add(new Coach("E1", "Engine", 0));
-        trainConsist.add(new Coach("G1", "General", 90));
+        addCoach(new Coach("E1", "Engine", 0));
+        addCoach(new Coach("G1", "General", 90));
 
         System.out.println("Base Train Initialized\n");
     }
@@ -38,17 +42,37 @@ public class TrainConsistManagementApp {
     // UC2 — Add Passenger Bogies
     static void addPassengerBogies() {
 
-        trainConsist.add(new Coach("S1", "Sleeper", 72));
-        trainConsist.add(new Coach("S2", "Sleeper", 72));
-        trainConsist.add(new Coach("A1", "AC", 48));
+        addCoach(new Coach("S1", "Sleeper", 72));
+        addCoach(new Coach("S2", "Sleeper", 72));
+        addCoach(new Coach("A1", "AC", 48));
 
         System.out.println("Passenger Bogies Added Successfully\n");
+    }
+
+    // UC3 — Track Unique Bogie IDs
+    static void trackUniqueBogies() {
+
+        System.out.println("Attempting to Add Duplicate Bogie...");
+
+        addCoach(new Coach("S1", "Sleeper", 72)); // Duplicate test
+    }
+
+    // Core Method — Enforces Uniqueness
+    static void addCoach(Coach coach) {
+
+        if (uniqueCoachIds.contains(coach.coachId)) {
+            System.out.println("Duplicate Bogie ID Detected: " + coach.coachId);
+            return;
+        }
+
+        trainConsist.add(coach);
+        uniqueCoachIds.add(coach.coachId);
     }
 
     // Display Summary
     static void displayConsistSummary() {
 
-        System.out.println("===== TRAIN CONSIST SUMMARY =====");
+        System.out.println("\n===== TRAIN CONSIST SUMMARY =====");
 
         for (Coach c : trainConsist) {
             System.out.println(
