@@ -1,4 +1,4 @@
-import java.util.LinkedList;
+import java.util.ArrayList;
 
 class Coach {
 
@@ -15,11 +15,13 @@ class Coach {
 
 public class TrainConsistManagementApp {
 
-    static LinkedList<Coach> trainConsist = new LinkedList<>();
+    static ArrayList<Coach> trainConsist = new ArrayList<>();
 
     public static void main(String[] args) {
 
         initializeTrain();
+
+        addPassengerBogies();   // UC2
 
         displayConsistSummary();
     }
@@ -28,12 +30,19 @@ public class TrainConsistManagementApp {
     static void initializeTrain() {
 
         trainConsist.add(new Coach("E1", "Engine", 0));
+        trainConsist.add(new Coach("G1", "General", 90));
+
+        System.out.println("Base Train Initialized\n");
+    }
+
+    // UC2 — Add Passenger Bogies
+    static void addPassengerBogies() {
+
         trainConsist.add(new Coach("S1", "Sleeper", 72));
         trainConsist.add(new Coach("S2", "Sleeper", 72));
         trainConsist.add(new Coach("A1", "AC", 48));
-        trainConsist.add(new Coach("G1", "General", 90));
 
-        System.out.println("Train Consist Initialized Successfully\n");
+        System.out.println("Passenger Bogies Added Successfully\n");
     }
 
     // Display Summary
