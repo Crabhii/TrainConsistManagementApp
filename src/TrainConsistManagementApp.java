@@ -19,6 +19,7 @@ public class TrainConsistManagementApp {
     static HashSet<String> uniqueCoachIds = new HashSet<>();
     static TreeSet<String> orderedCoachIds = new TreeSet<>();
     static LinkedHashSet<String> insertionOrderBogies = new LinkedHashSet<>();
+    static HashMap<String, Integer> bogieCapacityMap = new HashMap<>();
 
     public static void main(String[] args) {
 
@@ -30,7 +31,9 @@ public class TrainConsistManagementApp {
 
         maintainOrderedBogies();
 
-        preserveInsertionOrder();   // UC5
+        preserveInsertionOrder();
+
+        mapBogieCapacity();   // UC6
 
         displayConsistSummary();
     }
@@ -65,23 +68,32 @@ public class TrainConsistManagementApp {
     static void maintainOrderedBogies() {
 
         System.out.println("\n===== SORTED BOGIE IDS =====");
-
-        for (String id : orderedCoachIds) {
+        for (String id : orderedCoachIds)
             System.out.println(id);
-        }
     }
 
     // UC5
     static void preserveInsertionOrder() {
 
         System.out.println("\n===== INSERTION ORDER BOGIES =====");
-
-        for (String id : insertionOrderBogies) {
+        for (String id : insertionOrderBogies)
             System.out.println(id);
+    }
+
+    // UC6
+    static void mapBogieCapacity() {
+
+        System.out.println("\n===== BOGIE CAPACITY MAP =====");
+
+        for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println(
+                    "Coach ID: " + entry.getKey() +
+                            " -> Capacity: " + entry.getValue()
+            );
         }
     }
 
-    // CORE METHOD
+    // CORE ADD METHOD
     static void addCoach(Coach coach) {
 
         if (uniqueCoachIds.contains(coach.coachId)) {
@@ -93,6 +105,7 @@ public class TrainConsistManagementApp {
         uniqueCoachIds.add(coach.coachId);
         orderedCoachIds.add(coach.coachId);
         insertionOrderBogies.add(coach.coachId);
+        bogieCapacityMap.put(coach.coachId, coach.capacity);
     }
 
     static void displayConsistSummary() {
