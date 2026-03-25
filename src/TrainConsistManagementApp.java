@@ -18,6 +18,7 @@ public class TrainConsistManagementApp {
     static ArrayList<Coach> trainConsist = new ArrayList<>();
     static HashSet<String> uniqueCoachIds = new HashSet<>();
     static TreeSet<String> orderedCoachIds = new TreeSet<>();
+    static LinkedHashSet<String> insertionOrderBogies = new LinkedHashSet<>();
 
     public static void main(String[] args) {
 
@@ -27,7 +28,9 @@ public class TrainConsistManagementApp {
 
         trackUniqueBogies();
 
-        maintainOrderedBogies();   // UC4
+        maintainOrderedBogies();
+
+        preserveInsertionOrder();   // UC5
 
         displayConsistSummary();
     }
@@ -61,14 +64,24 @@ public class TrainConsistManagementApp {
     // UC4
     static void maintainOrderedBogies() {
 
-        System.out.println("\n===== ORDERED BOGIE IDS =====");
+        System.out.println("\n===== SORTED BOGIE IDS =====");
 
         for (String id : orderedCoachIds) {
             System.out.println(id);
         }
     }
 
-    // Core Add Method
+    // UC5
+    static void preserveInsertionOrder() {
+
+        System.out.println("\n===== INSERTION ORDER BOGIES =====");
+
+        for (String id : insertionOrderBogies) {
+            System.out.println(id);
+        }
+    }
+
+    // CORE METHOD
     static void addCoach(Coach coach) {
 
         if (uniqueCoachIds.contains(coach.coachId)) {
@@ -79,6 +92,7 @@ public class TrainConsistManagementApp {
         trainConsist.add(coach);
         uniqueCoachIds.add(coach.coachId);
         orderedCoachIds.add(coach.coachId);
+        insertionOrderBogies.add(coach.coachId);
     }
 
     static void displayConsistSummary() {
