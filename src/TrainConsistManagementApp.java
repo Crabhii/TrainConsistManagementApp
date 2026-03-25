@@ -1,5 +1,4 @@
-import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.*;
 
 class Coach {
 
@@ -18,6 +17,7 @@ public class TrainConsistManagementApp {
 
     static ArrayList<Coach> trainConsist = new ArrayList<>();
     static HashSet<String> uniqueCoachIds = new HashSet<>();
+    static TreeSet<String> orderedCoachIds = new TreeSet<>();
 
     public static void main(String[] args) {
 
@@ -25,12 +25,14 @@ public class TrainConsistManagementApp {
 
         addPassengerBogies();
 
-        trackUniqueBogies();   // UC3
+        trackUniqueBogies();
+
+        maintainOrderedBogies();   // UC4
 
         displayConsistSummary();
     }
 
-    // UC1 — Initialize Train
+    // UC1
     static void initializeTrain() {
 
         addCoach(new Coach("E1", "Engine", 0));
@@ -39,7 +41,7 @@ public class TrainConsistManagementApp {
         System.out.println("Base Train Initialized\n");
     }
 
-    // UC2 — Add Passenger Bogies
+    // UC2
     static void addPassengerBogies() {
 
         addCoach(new Coach("S1", "Sleeper", 72));
@@ -49,15 +51,24 @@ public class TrainConsistManagementApp {
         System.out.println("Passenger Bogies Added Successfully\n");
     }
 
-    // UC3 — Track Unique Bogie IDs
+    // UC3
     static void trackUniqueBogies() {
 
-        System.out.println("Attempting to Add Duplicate Bogie...");
-
-        addCoach(new Coach("S1", "Sleeper", 72)); // Duplicate test
+        System.out.println("Attempting Duplicate Insert...");
+        addCoach(new Coach("S1", "Sleeper", 72));
     }
 
-    // Core Method — Enforces Uniqueness
+    // UC4
+    static void maintainOrderedBogies() {
+
+        System.out.println("\n===== ORDERED BOGIE IDS =====");
+
+        for (String id : orderedCoachIds) {
+            System.out.println(id);
+        }
+    }
+
+    // Core Add Method
     static void addCoach(Coach coach) {
 
         if (uniqueCoachIds.contains(coach.coachId)) {
@@ -67,9 +78,9 @@ public class TrainConsistManagementApp {
 
         trainConsist.add(coach);
         uniqueCoachIds.add(coach.coachId);
+        orderedCoachIds.add(coach.coachId);
     }
 
-    // Display Summary
     static void displayConsistSummary() {
 
         System.out.println("\n===== TRAIN CONSIST SUMMARY =====");
