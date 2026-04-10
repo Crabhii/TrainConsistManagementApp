@@ -1,4 +1,5 @@
 import java.util.*;
+import java.util.stream.Collectors;
 
 class Coach {
 
@@ -29,7 +30,8 @@ public class TrainConsistManagementApp {
         maintainOrderedBogies();
         preserveInsertionOrder();
         mapBogieCapacity();
-        sortBogiesByCapacity();   // UC7
+        sortBogiesByCapacity();
+        filterPassengerBogies();   // UC8
         displayConsistSummary();
     }
 
@@ -90,7 +92,6 @@ public class TrainConsistManagementApp {
 
         System.out.println("\n===== BOGIES SORTED BY CAPACITY =====");
 
-        // Create a copy to avoid modifying original order
         ArrayList<Coach> sortedList = new ArrayList<>(trainConsist);
 
         Collections.sort(sortedList, new Comparator<Coach>() {
@@ -107,7 +108,23 @@ public class TrainConsistManagementApp {
         }
     }
 
-    // CORE ADD METHOD
+    // UC8
+    static void filterPassengerBogies() {
+
+        System.out.println("\n===== PASSENGER BOGIES (FILTERED) =====");
+
+        List<Coach> passengerBogies = trainConsist.stream()
+                .filter(c -> !c.type.equalsIgnoreCase("Engine"))
+                .collect(Collectors.toList());
+
+        for (Coach c : passengerBogies) {
+            System.out.println(
+                    c.coachId + " | " + c.type + " | Capacity: " + c.capacity
+            );
+        }
+    }
+
+    // CORE METHOD
     static void addCoach(Coach coach) {
 
         if (uniqueCoachIds.contains(coach.coachId)) {
