@@ -31,7 +31,8 @@ public class TrainConsistManagementApp {
         preserveInsertionOrder();
         mapBogieCapacity();
         sortBogiesByCapacity();
-        filterPassengerBogies();   // UC8
+        filterPassengerBogies();
+        groupBogiesByType();   // UC9
         displayConsistSummary();
     }
 
@@ -121,6 +122,27 @@ public class TrainConsistManagementApp {
             System.out.println(
                     c.coachId + " | " + c.type + " | Capacity: " + c.capacity
             );
+        }
+    }
+
+    // UC9
+    static void groupBogiesByType() {
+
+        System.out.println("\n===== BOGIES GROUPED BY TYPE =====");
+
+        Map<String, List<Coach>> grouped =
+                trainConsist.stream()
+                        .collect(Collectors.groupingBy(c -> c.type));
+
+        for (String type : grouped.keySet()) {
+
+            System.out.println("\nType: " + type);
+
+            for (Coach c : grouped.get(type)) {
+                System.out.println(
+                        c.coachId + " | Capacity: " + c.capacity
+                );
+            }
         }
     }
 
