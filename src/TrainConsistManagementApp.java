@@ -24,17 +24,12 @@ public class TrainConsistManagementApp {
     public static void main(String[] args) {
 
         initializeTrain();
-
         addPassengerBogies();
-
         trackUniqueBogies();
-
         maintainOrderedBogies();
-
         preserveInsertionOrder();
-
-        mapBogieCapacity();   // UC6
-
+        mapBogieCapacity();
+        sortBogiesByCapacity();   // UC7
         displayConsistSummary();
     }
 
@@ -86,9 +81,28 @@ public class TrainConsistManagementApp {
         System.out.println("\n===== BOGIE CAPACITY MAP =====");
 
         for (Map.Entry<String, Integer> entry : bogieCapacityMap.entrySet()) {
+            System.out.println(entry.getKey() + " -> " + entry.getValue());
+        }
+    }
+
+    // UC7
+    static void sortBogiesByCapacity() {
+
+        System.out.println("\n===== BOGIES SORTED BY CAPACITY =====");
+
+        // Create a copy to avoid modifying original order
+        ArrayList<Coach> sortedList = new ArrayList<>(trainConsist);
+
+        Collections.sort(sortedList, new Comparator<Coach>() {
+            @Override
+            public int compare(Coach c1, Coach c2) {
+                return Integer.compare(c1.capacity, c2.capacity);
+            }
+        });
+
+        for (Coach c : sortedList) {
             System.out.println(
-                    "Coach ID: " + entry.getKey() +
-                            " -> Capacity: " + entry.getValue()
+                    c.coachId + " | " + c.type + " | Capacity: " + c.capacity
             );
         }
     }
