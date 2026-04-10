@@ -32,7 +32,8 @@ public class TrainConsistManagementApp {
         mapBogieCapacity();
         sortBogiesByCapacity();
         filterPassengerBogies();
-        groupBogiesByType();   // UC9
+        groupBogiesByType();
+        countTotalSeats();   // UC10
         displayConsistSummary();
     }
 
@@ -144,6 +145,18 @@ public class TrainConsistManagementApp {
                 );
             }
         }
+    }
+
+    // UC10
+    static void countTotalSeats() {
+
+        System.out.println("\n===== TOTAL TRAIN CAPACITY =====");
+
+        int totalSeats = trainConsist.stream()
+                .map(c -> c.capacity)
+                .reduce(0, Integer::sum);
+
+        System.out.println("Total Seats Available: " + totalSeats);
     }
 
     // CORE METHOD
